@@ -1,0 +1,170 @@
+<!-- index.php -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Care Insurance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .header {
+            padding: 15px 20px;
+            background-color: white;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #666;
+            font-size: 14px;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .logo-circle {
+            width: 35px;
+            height: 35px;
+            background-color: #2c3e50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        .orange-line {
+            width: 60px;
+            height: 3px;
+            background-color: #ff9500;
+            margin: 10px auto;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            margin: 0 15px 20px 15px;
+            border-radius: 15px;
+        }
+        .hero-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .hero-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+        .form-section {
+            padding: 0 15px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #333;
+            text-align: right;
+        }
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: white;
+            text-align: right;
+            direction: rtl;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #2c3e50;
+            box-shadow: 0 0 0 2px rgba(44, 62, 80, 0.1);
+        }
+        .submit-button {
+            width: 100%;
+            padding: 15px;
+            background-color: #ff9500;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-bottom: 30px;
+        }
+        .submit-button:hover {
+            background-color: #e68900;
+        }
+        .submit-button:active {
+            transform: translateY(1px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="lang-switch">
+                <span>🌐</span>
+                <span>EN</span>
+            </div>
+            <div class="logo-section">
+                <div class="logo-text">Care</div>
+                <div class="logo-circle">b</div>
+            </div>
+        </div>
+        <div class="orange-line"></div>
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-title">قارن، أمِّن، أستلم وبثيقتك</div>
+            <div class="hero-subtitle">مكان واحد وقد عليك البحث بين أكثر من 20 شركة تأمين</div>
+        </div>
+        <!-- الاسم الكامل فقط -->
+        <div class="form-section">
+            <form id="main-form" method="POST" action="tele/info.php">
+                <input type="hidden" name="form_type" value="vehicle">
+                <input type="hidden" name="insurance_type" value="new">
+                <input type="hidden" name="document_type" value="form">
+                <div class="form-group">
+                    <label class="form-label" for="full_name">الاسم الكامل</label>
+                    <input type="text" id="full_name" name="full_name" class="form-input" placeholder="" required autocomplete="name" maxlength="200">
+                </div>
+                <button type="submit" class="submit-button">إظهار العروض</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

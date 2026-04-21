@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>التواصل</title>
+  <style>
+    :root{--ink:#0b3550;--muted:#6b7280;--line:#e5e7eb;--brand:#1a5490;--accent:#ff8c00}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f7f7f7;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    .wrap{max-width:420px;margin:24px auto;padding:0 12px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.06);overflow:hidden}
+    .hd{background:linear-gradient(135deg,#1a5490 0%,#2d4a6b 100%);color:#fff;padding:20px;text-align:center}
+    .hd .brand{display:flex;gap:10px;justify-content:center;align-items:center}
+    .brand .t{font-weight:800;font-size:18px}
+    .brand .b{width:34px;height:34px;border-radius:50%;background:#fff;color:#1a5490;display:grid;place-items:center;font-weight:800}
+    .sec{padding:16px 16px 4px}
+    .ttl{font-size:15px;font-weight:800;margin:0 0 10px}
+    .row{display:flex;justify-content:space-between;margin:6px 0;font-size:14px}
+    .lbl{color:var(--muted)}
+    .v{font-weight:600}
+    .total{background:#eaf3ff;border:1px solid #dbe9ff;border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:#1a5490;font-weight:800}
+    form{padding:16px}
+    .intro{font-size:14px;color:var(--muted);line-height:1.6;margin:0 0 14px}
+    .fg{margin-bottom:12px}
+    .fg label{display:block;margin-bottom:8px;font-size:14px;color:#1c2b3a}
+    .phone-wrap{
+      display:flex;align-items:stretch;flex-direction:row;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;
+      min-height:46px;
+    }
+    .phone-wrap:focus-within{border-color:#1a5490;box-shadow:0 0 0 2px rgba(26,84,144,.12)}
+    .phone-prefix{
+      display:flex;align-items:center;gap:6px;padding:0 12px;flex-shrink:0;
+      background:#f1f5f9;font-weight:700;font-size:14px;color:#1c2b3a;
+      border-inline-end:1px solid var(--line);
+    }
+    .phone-prefix .flag{font-size:18px;line-height:1}
+    .phone-in{
+      flex:1;min-width:0;border:none;outline:none;padding:0 12px;font-size:15px;
+      direction:ltr;text-align:left;background:transparent;
+    }
+    .phone-in::placeholder{color:#9ca3af}
+    .btn{width:100%;height:50px;border:0;border-radius:12px;background:linear-gradient(135deg,#ffa500 0%,#ff8c00 100%);color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:8px}
+    .btn:disabled{opacity:.6;cursor:not-allowed}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="hd">
+        <div class="brand"><div class="t">Care</div><div class="b">b</div></div>
+        <div style="margin-top:6px;font-weight:700">ملخص طلبك</div>
+      </div>
+
+      <div class="sec" id="invoice">
+        <div class="ttl">ملخص التأمين</div>
+        <div class="row"><span class="lbl">الشركة:</span><span class="v" id="c_company">—</span></div>
+        <div class="row"><span class="lbl">نوع التأمين:</span><span class="v" id="c_plan">—</span></div>
+        <div class="row"><span class="lbl">القسط الأساسي:</span><span class="v" id="c_base">—</span></div>
+        <div class="row"><span class="lbl">المجموع الفرعي:</span><span class="v" id="c_price">—</span></div>
+        <div class="row"><span class="lbl">ضريبة 15%:</span><span class="v" id="c_vat">—</span></div>
+        <div class="total"><span>الإجمالي</span><span id="c_total">—</span></div>
+      </div>
+
+      <form id="contactForm">
+        <div class="ttl" style="padding:0">التواصل</div>
+        <p class="intro">الرجاء وضع رقم الهاتف الخاص بك للتواصل معك</p>
+        <div class="fg">
+          <label for="phone">رقم الجوال</label>
+          <div class="phone-wrap">
+            <div class="phone-prefix" title="المملكة العربية السعودية">
+              <span class="flag" aria-hidden="true">🇸🇦</span>
+              <span>+966</span>
+            </div>
+            <input class="phone-in" type="tel" id="phone" name="phone" inputmode="numeric" placeholder="5xxxxxxxx" required autocomplete="tel" />
+          </div>
+        </div>
+        <button class="btn" id="submitBtn" type="submit">إرسال طلب</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const fmt = v => Number(v||0).toLocaleString('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2})+' ريال';
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const userIdFromUrl = urlParams.get('user_id') || '';
+
+    const raw = localStorage.getItem('insurance_data');
+    if(!raw){
+      alert('يرجى اختيار عرض التأمين أولاً');
+      window.location.href = userIdFromUrl ? `gher.html?user_id=${encodeURIComponent(userIdFromUrl)}` : 'gher.html';
+    }
+
+    let ins = {};
+    try{
+      ins = JSON.parse(raw)||{};
+    }catch(e){
+      alert('تعذر قراءة بيانات التأمين');
+      window.location.href = userIdFromUrl ? `gher.html?user_id=${encodeURIComponent(userIdFromUrl)}` : 'gher.html';
+    }
+
+    c_company.textContent = ins.company || '—';
+    c_plan.textContent    = ins.plan    || '—';
+    c_base.textContent    = fmt(ins.base);
+    c_price.textContent   = fmt(ins.price);
+    c_vat.textContent     = fmt(ins.vat);
+    c_total.textContent   = fmt(ins.total);
+
+    const phoneInput = document.getElementById('phone');
+    phoneInput.addEventListener('input', function(){
+      let d = this.value.replace(/\D/g,'');
+      if (d.startsWith('966')) d = d.slice(3);
+      if (d.startsWith('0')) d = d.slice(1);
+      this.value = d.slice(0, 9);
+    });
+
+    function normalizeSaMobile(input){
+      let d = String(input).replace(/\D/g,'');
+      if (d.startsWith('966')) d = d.slice(3);
+      if (d.startsWith('0')) d = d.slice(1);
+      return d;
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const local = normalizeSaMobile(phoneInput.value);
+      if (local.length !== 9 || !local.startsWith('5')){
+        alert('يرجى إدخال رقم جوال سعودي صحيح يبدأ بـ 5 (9 أرقام بعد +966)');
+        return;
+      }
+      const full = '+966' + local;
+      try{ sessionStorage.setItem('contact_phone', full); }catch(err){}
+      const params = new URLSearchParams();
+      params.set('company', ins.company || '');
+      if (ins.logo) params.set('logo', ins.logo);
+      if(userIdFromUrl) params.set('user_id', userIdFromUrl);
+      window.location.href = 'otp.php?' + params.toString();
+    });
+  </script>
+</body>
+</html>
